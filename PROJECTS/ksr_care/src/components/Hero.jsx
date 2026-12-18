@@ -1,10 +1,6 @@
 
 
-function Hero() {
-   const city = "chennai";
-   const doctorCount = 10;
-   const fee = 650;
-   const name = "Dr. ABC"
+function Hero({city, doctorCount}) {
    const logoUrl = "/favicon.svg"
    return (
      <section className='hero'>

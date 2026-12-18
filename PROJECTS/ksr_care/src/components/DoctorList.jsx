@@ -1,16 +1,18 @@
 import DoctorCard from "./DoctorCard";
+import EmptyState from "./EmptyState";
+import './DoctorList.css'
 
 
 function DoctorList({doctors}) {
     if (doctors.length == 0) {
-        return <p>No doctors found</p>
+        return <EmptyState title="No Doctors Found">Try another specialty</EmptyState>
     }
     return (
         <div className="doctor-grid">
             {  
                 doctors.map((doctor) => (
-                    <DoctorCard name={doctor.name} specialty={doctor.specialty} qualification={doctor.qualification + doctor.experience}
-                     fee={doctor.fee}/>
+                    
+                    <DoctorCard key={doctor.id} doctor={doctor}/>
                 ))
             }
         </div>
