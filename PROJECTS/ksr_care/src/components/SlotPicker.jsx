@@ -1,9 +1,16 @@
 import { useState } from "react"
+import BookingForm from "./BookinForm";
 
 
-function SlotPicker({ id, doctorName, slots, bookedSlots}) {
+function SlotPicker({ id, doctorName, slots, bookedSlots, onBooked}) {
     const [selectedSlot, setSelectedSlot] = useState(null);
     const [isConfirmed, setIsConfirmed] = useState(false);
+
+    if (isConfirmed) {
+        return <BookingForm doctorId={id} doctorName={doctorName} slot={selectedSlot}
+        onCancel={() => setIsConfirmed(false)}
+        onBooked={onBooked} />
+    }
 
     return (
         <div className="slot-picker">

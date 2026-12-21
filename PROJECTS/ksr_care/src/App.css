@@ -104,3 +104,22 @@ button:disabled {
   border-color: rgb(50, 49, 49);
   background-color: rgb(171, 169, 169);
 }
+
+
+.field-error {
+  color: red;
+}
+
+.status-banner {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #e8f5f6;
+  color: #0a4f55;
+}
+
+.status-error {
+  background: #fdecec;
+  color: #9b1c1c;
+}

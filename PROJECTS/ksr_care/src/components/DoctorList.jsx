@@ -3,7 +3,7 @@ import EmptyState from "./EmptyState";
 import './DoctorList.css'
 
 
-function DoctorList({doctors}) {
+function DoctorList({doctors, onBooked}) {
     if (doctors.length == 0) {
         return <EmptyState title="No Doctors Found">Try another specialty</EmptyState>
     }
@@ -12,7 +12,7 @@ function DoctorList({doctors}) {
             {  
                 doctors.map((doctor) => (
                     
-                    <DoctorCard key={doctor.id} doctor={doctor}/>
+                    <DoctorCard key={doctor.id} doctor={doctor} onBooked={onBooked}/>
                 ))
             }
         </div>
@@ -20,4 +20,3 @@ function DoctorList({doctors}) {
 }
 
 export default DoctorList;
-

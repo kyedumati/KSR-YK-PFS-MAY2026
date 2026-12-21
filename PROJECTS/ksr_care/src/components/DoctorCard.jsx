@@ -10,7 +10,7 @@ function handleClick(){
 }
 
 // function DoctorCard(props) { // props = {"name": "Dr. Asha Rao"}
-function DoctorCard({doctor}) {
+function DoctorCard({doctor, onBooked}) {
 
     const {name, speciality, qualification, fee, availableToday, rating} = doctor; // destructuring the data
     const [isSaved, setIsSaved] = useState(false);
@@ -45,7 +45,7 @@ function DoctorCard({doctor}) {
                 }
             </div>
 
-            <SlotPicker id={doctor.id} doctorName={name} slots={doctor.slots} bookedSlots={doctor.bookedSlots}/>
+            <SlotPicker id={doctor.id} doctorName={name} slots={doctor.slots || []} bookedSlots={doctor.bookedSlots || []} onBooked={onBooked}/>
         </article>
         </>
 
