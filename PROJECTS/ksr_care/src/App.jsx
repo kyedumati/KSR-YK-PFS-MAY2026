@@ -9,8 +9,10 @@ import SpecialityFilter from './components/SpecialityFilter';
 import NameInput from './components/playground/NameInput';
 import { fetchDoctors } from './apiClient';
 import CreatableSelect from "react-select/creatable";
+import HomePage from './components/HomePage';
+import DoctorsPage from './components/DoctorsPage';
 
-
+/*
 function App() { // it is a component its alwywas starts with capital letter
   // <main className="container"> // looks like HTML, but actually its JSX, note className not class
   
@@ -84,3 +86,24 @@ function App() { // it is a component its alwywas starts with capital letter
 }
 
 export default App // makes the component avaialble to main.jsx
+*/
+
+
+import { Routes, Route } from "react-router";
+import AppointmentsPage from './components/AppointmentsPage';
+import Layout from './components/Layout';
+
+function App() {
+  return (
+    <Routes>
+       <Route element={<Layout/>} >
+            <Route path='/' element={<HomePage/>} />
+            <Route path='/appointments' element={<AppointmentsPage/>} />
+            <Route path='/doctors/:doctorId' element= { <DoctorsPage/>} />
+        </Route>
+    </Routes>
+
+  )
+}
+
+export default App ;

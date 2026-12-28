@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+</head>
+<body>
+{% block content %}
+<h1> All products </h1>
+<form method="get" action="/shop/products/">
+    <input type="search" name="q" value="" placeholder="Search products">
+    <button type="submit">Search</button>
+</form>
+
+<ul>
+    {% for product in products %}
+    <li> {{ product.name }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
+</body>
+</html>

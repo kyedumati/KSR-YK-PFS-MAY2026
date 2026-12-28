@@ -1,3 +1,4 @@
+import { Link, NavLink } from "react-router";
 
 function Header() {
 
@@ -5,15 +6,13 @@ function Header() {
 
         <header className="site-header">
             <div className="container header-inner">
-                <a className="brand" href="/">
+                <Link className="brand" to="/">
                     KSR Care
-                </a>
+                </Link>
                 <nav className="site-nav">
-                    <ul>
-                    <li><a href="/">Find Doctors</a></li>
-                    <li><a href="/">My Appointments</a></li>
-                    <li><a href="/">Log In</a></li>
-                    </ul>
+                    <NavLink to="/">Find Doctors</NavLink>
+                    <NavLink to="/appointments">My Appointments</NavLink>
+                    <NavLink to="/login">Log In</NavLink>
                 </nav>
             </div>
         </header>
