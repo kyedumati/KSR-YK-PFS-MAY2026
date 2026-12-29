@@ -7,7 +7,13 @@
 </head>
 <body>
 {% block content %}
-<h1> All products </h1>
+<h1>
+    {% if category %}
+    {{ category | title }}
+    {% else %}
+    All products
+    {% endif %}
+</h1>
 <form method="get" action="/shop/products/">
     <input type="search" name="q" value="" placeholder="Search products">
     <button type="submit">Search</button>

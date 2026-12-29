@@ -219,3 +219,4 @@ __marimo__/
 
 # Samrit product checkouts (nested git repos)
 samrit/
+/node_modules/

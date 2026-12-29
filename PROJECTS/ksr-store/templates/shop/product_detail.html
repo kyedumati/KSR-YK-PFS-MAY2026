@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% block content %}
+<h1> {{product.name}}</h1>
+<p class="meta"> {{product.category}} - {{product.brand}}</p>
+<p class="price"> {{ product.price }}</p>
+
+{% if product.stock > 10 %}
+<p class="stock"> In stock</p>
+{% elif product.stock > 0 %}
+<p class="stock"> Only {{ product.stock }} left </p>
+{% else %}
+<p class="stock"> out of stock</p>
+{% endif %}
+
+<a href="/shop/products"> Back to all products</a>
+
+<a href="{% url 'shop:product_list' %}"> Back to all products</a>
+
+{% endblock %}
+</body>
+</html>
